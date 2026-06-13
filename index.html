@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="أبرز ٥ أخبار لكل قسم — مجمّعة من أفضل الوكالات، ملخّصة ومترجمة للعربية بالذكاء الاصطناعي Gemini">
+<title>مجلة الذكاء — أخبار العالم بالعربية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e0e14;--paper:#f6f4ee;--cream:#edeae1;--surface:#ffffff;
+  --red:#c8001e;--gold:#b8922a;--fog:#7c7c84;--rule:#dcd8cf;
+  --gemini:#1a73e8;--gemini2:#4285f4;--gemini3:#8ab4f8;--green:#16a34a;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 8px 24px -12px rgba(0,0,0,.12);
+  --shadow-lg:0 4px 12px rgba(0,0,0,.08),0 24px 48px -20px rgba(0,0,0,.25);
+  --mono:'IBM Plex Mono',monospace;--sans:'IBM Plex Sans Arabic',sans-serif;--serif:'Noto Naskh Arabic',serif;
+}
+[data-theme="dark"]{
+  --ink:#ecE8dc;--paper:#0b0b12;--cream:#14141f;--surface:#161622;
+  --fog:#8b8b96;--rule:#262633;--shadow:0 1px 3px rgba(0,0,0,.4);
+  --shadow-lg:0 12px 40px -16px rgba(0,0,0,.7);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);min-height:100vh;direction:rtl;overflow-x:hidden;transition:background .3s,color .3s;line-height:1.5;}
+
+/* ───── MASTHEAD ───── */
+.masthead{background:var(--ink);color:#fff;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.18);}
+.masthead::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gemini),var(--gemini2),var(--gemini3));}
+.masthead-inner{max-width:860px;margin:0 auto;padding:11px 16px;display:flex;align-items:center;gap:10px;}
+.logo-block{flex:1;min-width:0;}
+.logo-ar{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:-.5px;line-height:1.1;display:flex;align-items:center;gap:7px;}
+.logo-spark{display:inline-block;width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--gemini2),var(--gemini3));box-shadow:0 0 10px var(--gemini2);}
+.logo-sub{font-size:9px;font-family:var(--mono);color:var(--gemini3);letter-spacing:2.5px;text-transform:uppercase;margin-top:3px;opacity:.85;}
+.hdr-btn{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:9px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:.15s;flex-shrink:0;}
+.hdr-btn:hover{background:rgba(255,255,255,.16);}
+.btn-refresh{background:var(--gemini);color:#fff;border:none;border-radius:9px;padding:0 15px;height:38px;font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap;flex-shrink:0;box-shadow:0 2px 8px rgba(26,115,232,.35);}
+.btn-refresh:hover{background:var(--gemini2);transform:translateY(-1px);}
+.btn-refresh:active{transform:translateY(0);}
+.btn-refresh:disabled{background:#555;cursor:not-allowed;box-shadow:none;transform:none;opacity:.7;}
+.spin{display:inline-block;animation:spin 1s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ───── SECTION TABS ───── */
+.source-bar{background:var(--cream);border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none;position:sticky;top:60px;z-index:90;}
+.source-bar::-webkit-scrollbar{display:none;}
+.source-tabs{max-width:860px;margin:0 auto;padding:0 12px;display:flex;min-width:max-content;gap:2px;}
+.source-tab{padding:11px 13px;font-size:12.5px;font-weight:600;font-family:var(--sans);color:var(--fog);border:none;background:none;cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px;transition:.15s;white-space:nowrap;display:flex;align-items:center;gap:5px;}
+.source-tab.active{color:var(--gemini);border-bottom-color:var(--gemini);}
+.source-tab:hover:not(.active){color:var(--ink);}
+.source-tab.all-tab{color:var(--gemini2);font-weight:700;}
+.source-tab.all-tab.active{color:var(--gemini);}
+
+/* ───── STATUS ───── */
+.status-line{max-width:860px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:8px;font-size:11px;font-family:var(--mono);color:var(--fog);}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--fog);flex-shrink:0;}
+.dot.live{background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2s ease-in-out infinite;}
+.dot.loading{background:var(--gold);animation:pulse .7s ease-in-out infinite;}
+.dot.error{background:var(--red);}
+.dot.cache{background:var(--gemini2);}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ───── DIAGNOSTICS ───── */
+.diag-bar{max-width:860px;margin:0 auto;padding:0 16px;}
+.diag-box{background:#0f0f1c;border:1px solid #262640;border-radius:10px;margin-bottom:8px;display:none;overflow:hidden;}
+.diag-box.show{display:block;}
+.diag-head{background:#16162a;padding:9px 13px;font-family:var(--mono);font-size:11px;color:#7dd3fc;display:flex;justify-content:space-between;align-items:center;}
+.diag-test{font-size:11px;color:#fff;cursor:pointer;border:none;padding:5px 12px;border-radius:6px;background:var(--gemini);font-family:var(--sans);font-weight:600;}
+.diag-rows{padding:8px 13px 11px;font-family:var(--mono);font-size:10px;line-height:1.8;color:#9ca3af;max-height:230px;overflow-y:auto;white-space:pre-wrap;word-break:break-word;}
+.ok{color:#22c55e;}.bad{color:#ef4444;}.wait{color:#eab308;}
+
+/* ───── MAIN ───── */
+.main{max-width:860px;margin:0 auto;padding:6px 16px 96px;}
+.feed-header{padding:18px 2px 6px;display:flex;align-items:center;gap:12px;}
+.feed-kicker{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);letter-spacing:-.3px;white-space:nowrap;}
+.feed-rule{flex:1;height:2px;background:linear-gradient(90deg,var(--rule),transparent);}
+.feed-n{font-size:10px;font-family:var(--mono);color:var(--fog);white-space:nowrap;letter-spacing:.3px;}
+
+/* ───── SECTION HEAD (All view) ───── */
+.sec-block{margin-bottom:4px;}
+.sec-head{display:flex;align-items:center;gap:9px;padding:22px 2px 10px;border-bottom:2px solid var(--rule);margin-bottom:12px;}
+.sec-emoji{font-size:21px;}
+.sec-name{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:-.3px;}
+.sec-best{font-size:9px;font-family:var(--mono);color:var(--fog);margin-right:auto;white-space:nowrap;letter-spacing:.3px;}
+.btn-all{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:linear-gradient(135deg,var(--gemini),var(--gemini2));color:#fff;border:none;padding:16px;border-radius:13px;font-family:var(--sans);font-size:15px;font-weight:700;cursor:pointer;margin:14px 0 4px;box-shadow:0 8px 22px -8px var(--gemini);transition:transform .15s;}
+.btn-all:hover{transform:translateY(-1px);}
+.btn-all:disabled{opacity:.7;cursor:wait;transform:none;}
+
+/* ───── HERO CARD (#1) ───── */
+.hero{background:var(--surface);border:1px solid var(--rule);border-radius:16px;overflow:hidden;margin:10px 0 18px;cursor:pointer;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;}
+.hero:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);}
+.hero-img{width:100%;aspect-ratio:16/8;object-fit:cover;background:var(--cream);display:block;}
+.hero-body{padding:16px 18px 18px;}
+.hero-meta{display:flex;align-items:center;gap:7px;margin-bottom:10px;flex-wrap:wrap;}
+.hero-title{font-family:var(--serif);font-size:24px;font-weight:700;line-height:1.35;color:var(--ink);margin-bottom:9px;letter-spacing:-.4px;}
+.hero:hover .hero-title{color:var(--gemini);}
+.hero-sum{font-size:15px;line-height:1.85;color:var(--ink);opacity:.82;}
+
+/* ───── LIST CARDS ───── */
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:14px;margin-bottom:11px;cursor:pointer;display:flex;gap:13px;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s,border-color .18s;}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--gemini3);}
+.card-thumb{width:96px;height:96px;flex-shrink:0;border-radius:10px;object-fit:cover;background:var(--cream);}
+.card-rankbox{width:96px;height:96px;flex-shrink:0;border-radius:10px;background:linear-gradient(135deg,var(--cream),var(--rule));display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:40px;font-weight:700;color:var(--gemini);opacity:.55;}
+.card-body{flex:1;min-width:0;display:flex;flex-direction:column;}
+.card-meta{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;}
+.card-rank{font-size:10px;font-family:var(--mono);font-weight:600;background:var(--ink);color:#fff;padding:2px 8px;border-radius:20px;}
+.badge{font-size:9px;font-family:var(--mono);font-weight:600;letter-spacing:.8px;background:var(--red);color:#fff;padding:2px 8px;border-radius:20px;white-space:nowrap;}
+.badge.econ{background:#9a3412;}.badge.tech{background:#6d28d9;}.badge.health{background:#15803d;}.badge.sport{background:#1d4ed8;}.badge.culture{background:#be185d;}.badge.world{background:#0e7490;}
+.card-time{font-size:10px;font-family:var(--mono);color:var(--fog);margin-right:auto;white-space:nowrap;}
+.card-title{font-family:var(--serif);font-size:16px;font-weight:700;line-height:1.45;color:var(--ink);margin-bottom:5px;transition:color .15s;letter-spacing:-.2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.card:hover .card-title{color:var(--gemini);}
+.card-sum{font-size:13px;line-height:1.65;color:var(--ink);opacity:.72;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.imp{font-size:9px;font-family:var(--mono);color:var(--gold);border:1px solid var(--gold);padding:1px 7px;border-radius:20px;}
+.imp.urgent{color:#fff;border-color:var(--red);background:var(--red);}
+
+/* ───── SKELETON ───── */
+.skel{background:linear-gradient(90deg,var(--cream) 25%,var(--rule) 50%,var(--cream) 75%);background-size:200% 100%;animation:shimmer 1.4s ease infinite;border-radius:6px;}
+@keyframes shimmer{to{background-position:-200% 0;}}
+.skel-hero{height:180px;border-radius:16px;margin:10px 0 18px;}
+.skel-card{height:124px;border-radius:14px;margin-bottom:11px;}
+
+/* ───── WELCOME / ERROR ───── */
+.welcome{text-align:center;padding:40px 20px;color:var(--fog);}
+.welcome-icon{font-size:46px;margin-bottom:14px;}
+.welcome-h{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);margin-bottom:8px;}
+.welcome-p{font-size:14px;line-height:1.7;max-width:320px;margin:0 auto;}
+.err-box{background:var(--surface);border:1px solid #fca5a5;border-right:4px solid var(--red);border-radius:12px;padding:18px;margin:16px 0;font-size:14px;line-height:1.9;color:var(--ink);box-shadow:var(--shadow);}
+.err-box strong{color:var(--red);}
+.err-box button{background:var(--red);color:#fff;border:none;padding:9px 18px;border-radius:8px;font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;margin-top:12px;}
+.sec-err{font-size:13px;color:var(--red);padding:8px 2px 16px;font-family:var(--mono);}
+
+/* ───── MODAL ───── */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px);}
+.modal-ov.open{display:flex;}
+.modal-sheet{background:var(--surface);color:var(--ink);border-radius:20px 20px 0 0;padding:0 0 calc(34px + env(safe-area-inset-bottom,0));width:100%;max-width:680px;max-height:90vh;overflow-y:auto;direction:rtl;animation:up .28s cubic-bezier(.2,.8,.2,1);}
+@keyframes up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.m-handle{width:42px;height:4px;background:var(--rule);border-radius:2px;margin:10px auto 0;}
+.m-hero{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--cream);margin-top:14px;}
+.m-pad{padding:18px 20px 0;}
+.m-meta{display:flex;gap:7px;margin-bottom:13px;flex-wrap:wrap;align-items:center;}
+.m-title{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.4;margin-bottom:14px;letter-spacing:-.3px;}
+.m-sum{font-size:16px;line-height:1.95;color:var(--ink);opacity:.88;margin-bottom:18px;}
+.m-div{height:1px;background:var(--rule);margin:16px 0;}
+.m-orig-lbl{font-size:9px;font-family:var(--mono);color:var(--fog);letter-spacing:2.5px;margin-bottom:6px;}
+.m-orig{font-size:13px;direction:ltr;text-align:left;color:var(--fog);font-style:italic;margin-bottom:18px;line-height:1.6;}
+.m-actions{display:flex;gap:9px;}
+.btn-full{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--gemini);color:#fff;text-decoration:none;padding:14px;border-radius:11px;font-size:14px;font-weight:600;border:none;cursor:pointer;}
+.btn-share{width:52px;display:flex;align-items:center;justify-content:center;background:var(--cream);border:1px solid var(--rule);color:var(--ink);border-radius:11px;font-size:18px;cursor:pointer;}
+.btn-cls{display:flex;align-items:center;justify-content:center;background:none;border:1px solid var(--rule);color:var(--fog);padding:12px;border-radius:11px;font-size:13px;font-family:var(--sans);cursor:pointer;width:100%;margin-top:10px;}
+
+/* ───── SETTINGS ───── */
+.set-body{padding:20px 20px 0;}
+.set-h{font-family:var(--serif);font-size:20px;font-weight:700;margin-bottom:4px;}
+.set-p{font-size:13px;color:var(--fog);line-height:1.7;margin-bottom:16px;}
+.set-label{font-size:12px;font-weight:600;display:block;margin-bottom:7px;}
+.set-input{width:100%;padding:13px;border:1px solid var(--rule);border-radius:11px;font-family:var(--mono);font-size:13px;background:var(--paper);color:var(--ink);direction:ltr;text-align:left;}
+.set-input:focus{outline:none;border-color:var(--gemini);}
+.set-hint{font-size:11px;color:var(--fog);line-height:1.7;margin:9px 0 0;}
+.set-hint a{color:var(--gemini);}
+.set-save{width:100%;background:var(--gemini);color:#fff;border:none;padding:14px;border-radius:11px;font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer;margin-top:16px;}
+.set-status{font-size:12px;font-family:var(--mono);text-align:center;margin-top:12px;min-height:16px;}
+
+/* ───── BOTTOM NAV ───── */
+.bot-bar{position:fixed;bottom:0;right:0;left:0;background:var(--ink);padding:6px 0 env(safe-area-inset-bottom,0);display:flex;z-index:50;box-shadow:0 -2px 12px rgba(0,0,0,.2);}
+.bot-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px;color:#9b9ba6;font-size:10px;font-family:var(--mono);cursor:pointer;border:none;background:none;transition:color .15s;}
+.bot-tab.active,.bot-tab:hover{color:var(--gemini3);}
+.bot-icon{font-size:17px;}
+@media(min-width:600px){.bot-bar{display:none;}.main{padding-bottom:32px;}.source-bar{top:60px;}}
+@media(max-width:380px){.card-thumb,.card-rankbox{width:78px;height:78px;}.hero-title{font-size:21px;}}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="logo-block">
+      <div class="logo-ar"><span class="logo-spark"></span>مجلة الذكاء</div>
+      <div class="logo-sub">SECTIONS · GEMINI AI</div>
+    </div>
+    <button class="hdr-btn" onclick="openSettings()" title="الإعدادات">⚙️</button>
+    <button class="btn-refresh" id="btnRefresh" onclick="refreshCurrent()"><span id="rIcon">↻</span><span id="rTxt">تحديث</span></button>
+  </div>
+</header>
+
+<div class="source-bar"><div class="source-tabs" id="sourceTabs"></div></div>
+<div class="status-line"><div class="dot" id="dot"></div><span id="statusTxt">جاهز</span></div>
+
+<div class="diag-bar">
+  <div class="diag-box" id="diagBox">
+    <div class="diag-head"><span>🔧 تشخيص النظام</span><button class="diag-test" onclick="runDiagnostics()">فحص شامل ▶</button></div>
+    <div class="diag-rows" id="diagRows">اضغط "فحص شامل" لاختبار الخوادم ومفتاح Gemini...</div>
+  </div>
+</div>
+
+<main class="main" id="main"></main>
+
+<!-- Article modal -->
+<div class="modal-ov" id="modal" onclick="closeModal(event)"><div class="modal-sheet"><div class="m-handle"></div><div id="modalBody"></div></div></div>
+
+<!-- Settings modal -->
+<div class="modal-ov" id="setModal" onclick="closeSettings(event)"><div class="modal-sheet" style="max-height:80vh"><div class="m-handle"></div>
+  <div class="set-body">
+    <div class="set-h">⚙️ الإعدادات</div>
+    <div class="set-p">التطبيق يستخدم <b>Gemini</b> لترجمة وتلخيص الأخبار. ضع مفتاحك الخاص لضمان عمل مستقر بدون حدود.</div>
+    <label class="set-label">مفتاح Gemini API</label>
+    <input class="set-input" id="keyInput" type="text" placeholder="AIza..." spellcheck="false" autocomplete="off">
+    <p class="set-hint">احصل على مفتاح مجاني من <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio ↗</a> — يُحفظ في جهازك فقط ولا يُرسل لأي خادم آخر.</p>
+    <button class="set-save" onclick="saveKey()">حفظ واختبار المفتاح</button>
+    <div class="set-status" id="setStatus"></div>
+    <button class="btn-cls" onclick="closeSettings()">إغلاق</button>
+  </div>
+</div></div>
+
+<div class="bot-bar">
+  <button class="bot-tab" onclick="loadAll(false)"><span class="bot-icon">🌐</span><span>الكل</span></button>
+  <button class="bot-tab" onclick="refreshCurrent()"><span class="bot-icon">📡</span><span>تحديث</span></button>
+  <button class="bot-tab" onclick="openSettings()"><span class="bot-icon">⚙️</span><span>المفتاح</span></button>
+  <button class="bot-tab" onclick="toggleDark()"><span class="bot-icon" id="darkIco">🌙</span><span>مظهر</span></button>
+</div>
+
+<script>
+// ════════════════ CONFIG ════════════════
+const DEFAULT_KEY='AIzaSyBxSJsfIIIiCUSQlrVO-x5b4c_aG5TnFTA';
+// مُختبَرة فعلياً بهذا المفتاح وبها حصة مجانية. (2.0-flash و1.5-flash بلا حصة لهذا المشروع)
+const MODELS=['gemini-2.5-flash','gemini-flash-latest','gemini-2.5-flash-lite'];
+const CACHE_TTL=6*60*60*1000;
+
+function getKey(){return (localStorage.getItem('gkey')||'').trim()||DEFAULT_KEY;}
+function geminiURL(model){return `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${getKey()}`;}
+
+// ════════════════ SECTIONS ════════════════
+// كل قسم = أفضل ٣ وكالات/خلاصات له. تُدمج كلها ثم يختار Gemini أبرز ٥ ويترجمها.
+const GN='https://news.google.com/rss/search?q=';
+const GNTAIL='&hl=en-US&gl=US&ceid=US:en';
+const SECTIONS={
+  trump:{name:'ترامب وإدارته',tag:'ترامب',emoji:'🇺🇸',best:'Google News · Axios · CNN',feeds:[
+    {s:'Google News',u:`${GN}Trump+administration+when:2d${GNTAIL}`},
+    {s:'Google News',u:`${GN}Trump+White+House+OR+executive+order+when:2d${GNTAIL}`},
+    {s:'Axios',u:'https://www.axios.com/feeds/feed.rss'},
+  ]},
+  politics:{name:'سياسة عالمية',tag:'سياسة',emoji:'🏛️',best:'Reuters · BBC · Guardian',feeds:[
+    {s:'BBC',u:'https://feeds.bbci.co.uk/news/world/rss.xml'},
+    {s:'The Guardian',u:'https://www.theguardian.com/world/rss'},
+    {s:'Reuters',u:`${GN}when:1d+site:reuters.com${GNTAIL}`},
+  ]},
+  tech:{name:'تكنولوجيا',tag:'تقنية',emoji:'💻',best:'TechCrunch · The Verge · BBC',feeds:[
+    {s:'TechCrunch',u:'https://techcrunch.com/feed/'},
+    {s:'BBC',u:'https://feeds.bbci.co.uk/news/technology/rss.xml'},
+    {s:'The Verge',u:'https://www.theverge.com/rss/index.xml'},
+  ]},
+  medicine:{name:'طب وصحة',tag:'طب',emoji:'🩺',best:'BBC Health · Guardian',feeds:[
+    {s:'BBC',u:'https://feeds.bbci.co.uk/news/health/rss.xml'},
+    {s:'Google News',u:`${GN}medicine+OR+health+OR+medical+study+when:2d${GNTAIL}`},
+    {s:'The Guardian',u:'https://www.theguardian.com/society/health/rss'},
+  ]},
+  mideast:{name:'الشرق الأوسط',tag:'ش.أوسط',emoji:'🕌',best:'الجزيرة · BBC · Reuters',feeds:[
+    {s:'الجزيرة',u:'https://www.aljazeera.com/xml/rss/all.xml'},
+    {s:'BBC',u:'https://feeds.bbci.co.uk/news/world/middle_east/rss.xml'},
+    {s:'The Guardian',u:'https://www.theguardian.com/world/middleeast/rss'},
+  ]},
+  business:{name:'اقتصاد وأعمال',tag:'اقتصاد',emoji:'📈',best:'Reuters · CNBC · BBC',feeds:[
+    {s:'BBC',u:'https://feeds.bbci.co.uk/news/business/rss.xml'},
+    {s:'The Guardian',u:'https://www.theguardian.com/business/rss'},
+    {s:'Google News',u:`${GN}economy+OR+stocks+OR+markets+when:1d${GNTAIL}`},
+  ]},
+};
+const SECKEYS=Object.keys(SECTIONS);
+
+// Multiple reliable proxies — raced in parallel, first success wins.
+// rss2json أولاً: مُختبَر ينجح للخلاصات كلها (JSON نظيف + صور). حُذف &count (كان يطلب مفتاحاً مدفوعاً).
+const PROXIES=[
+  {name:'rss2json',build:u=>`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(u)}`,mode:'rss2json'},
+  {name:'allorigins-raw',build:u=>`https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,mode:'xml'},
+  {name:'allorigins-get',build:u=>`https://api.allorigins.win/get?url=${encodeURIComponent(u)}`,mode:'json'},
+  {name:'codetabs',build:u=>`https://api.codetabs.com/v1/proxy/?quest=${encodeURIComponent(u)}`,mode:'xml'},
+  {name:'corsproxy',build:u=>`https://corsproxy.io/?url=${encodeURIComponent(u)}`,mode:'xml'},
+  {name:'thingproxy',build:u=>`https://thingproxy.freeboard.io/fetch/${u}`,mode:'xml'},
+];
+
+let currentSrc='all',articles=[],showDiag=false;
+const darkMode=localStorage.getItem('dm')==='1';
+if(darkMode){document.documentElement.setAttribute('data-theme','dark');}
+const $=id=>document.getElementById(id);
+
+// ════════════════ DIAGNOSTICS ════════════════
+function toggleDiag(){showDiag=!showDiag;$('diagBox').classList.toggle('show',showDiag);}
+function diagLog(html){const r=$('diagRows');r.innerHTML+=html+'\n';r.scrollTop=9e9;}
+function setStatus(type,msg){$('dot').className='dot'+(type?' '+type:'');$('statusTxt').textContent=msg;}
+
+async function runDiagnostics(){
+  if(!showDiag)toggleDiag();
+  $('diagRows').innerHTML='';
+  diagLog('<span class="wait">⏳ بدء الفحص الشامل...</span>');
+  const testRss=SECTIONS.tech.feeds[0].u;
+  for(const p of PROXIES){
+    diagLog(`<span class="wait">⏳ اختبار ${p.name}...</span>`);
+    try{
+      const items=await tryProxy(p,testRss,8000);
+      if(items&&items.length)diagLog(`<span class="ok">✅ ${p.name}: نجح — ${items.length} خبر</span>`);
+      else diagLog(`<span class="bad">❌ ${p.name}: لا أخبار</span>`);
+    }catch(e){diagLog(`<span class="bad">❌ ${p.name}: ${e.message}</span>`);}
+  }
+  diagLog(`<span class="wait">⏳ اختبار مفتاح Gemini (${getKey().slice(0,10)}...)...</span>`);
+  const res=await testGemini();
+  diagLog(res.ok?`<span class="ok">✅ Gemini يعمل (${res.model}) — "${res.text}"</span>`:`<span class="bad">❌ Gemini: ${res.error}</span>`);
+  diagLog('<span class="wait">─── انتهى الفحص ───</span>');
+}
+
+async function testGemini(){
+  for(const model of MODELS){
+    try{
+      const r=await withTimeout(fetch(geminiURL(model),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'قل مرحبا بالعربية في كلمة واحدة'}]}]})}),12000,'Gemini');
+      if(r.ok){const d=await r.json();return{ok:true,model,text:(d.candidates?.[0]?.content?.parts?.[0]?.text||'').trim().slice(0,24)};}
+      const e=await r.json().catch(()=>({}));
+      if(r.status===404||r.status===429)continue; // no quota / not found → try next model
+      return{ok:false,error:`${r.status} ${e.error?.message||''}`.slice(0,90)};
+    }catch(e){return{ok:false,error:e.message};}
+  }
+  return{ok:false,error:'لا يوجد موديل متاح (تحقّق من المفتاح/الحصة)'};
+}
+
+// ════════════════ TABS ════════════════
+function buildTabs(){
+  const all=`<button class="source-tab all-tab ${currentSrc==='all'?'active':''}" data-src="all" onclick="loadAll(false)">🌐 الكل</button>`;
+  const secs=SECKEYS.map(k=>`<button class="source-tab ${k===currentSrc?'active':''}" data-src="${k}" onclick="loadSection('${k}')"><span>${SECTIONS[k].emoji}</span>${SECTIONS[k].tag}</button>`);
+  $('sourceTabs').innerHTML=[all,...secs].join('');
+}
+function setActiveTab(k){document.querySelectorAll('.source-tab').forEach(t=>t.classList.toggle('active',t.dataset.src===k));}
+function refreshCurrent(){currentSrc==='all'?loadAll(true):loadSection(currentSrc,true);}
+
+// ════════════════ FETCH ════════════════
+function withTimeout(promise,ms,label){return Promise.race([promise,new Promise((_,rej)=>setTimeout(()=>rej(new Error(`${label} timeout ${ms/1000}s`)),ms))]);}
+
+async function tryProxy(proxy,rssUrl,timeout=11000){
+  const url=proxy.build(rssUrl);
+  const r=await withTimeout(fetch(url,{cache:'no-cache'}),timeout,proxy.name);
+  if(!r.ok)throw new Error(`HTTP ${r.status}`);
+  if(proxy.mode==='rss2json'){
+    const d=await r.json();
+    if(d.status!=='ok'||!d.items?.length)throw new Error('rss2json '+(d.status||'no items'));
+    return d.items.slice(0,20).map(it=>({
+      title:cleanTitle(it.title),
+      description:stripHTML(it.description||it.content||'').slice(0,500),
+      link:it.link||it.guid||'',pubDate:it.pubDate||'',
+      image:it.thumbnail||it.enclosure?.link||extractImg(it.content||it.description||'')
+    })).filter(i=>i.title.length>3);
+  }
+  let xml;
+  if(proxy.mode==='json'){const d=await r.json();xml=d.contents||'';}
+  else{xml=await r.text();}
+  if(!xml||xml.length<50)throw new Error('empty');
+  const items=parseXML(xml);
+  if(items.length<1)throw new Error('parse 0 items');
+  return items;
+}
+
+// خلاصة واحدة: سباق كل البروكسيات، أول نجاح يفوز. يضيف اسم الوكالة لكل خبر.
+async function fetchFeed(feed){
+  const items=await Promise.any(PROXIES.map(p=>tryProxy(p,feed.u,11000)));
+  return (items||[]).map(it=>({...it,source:feed.s}));
+}
+
+// قسم كامل: يجلب كل خلاصاته بالتوازي، يدمج، يزيل المكرر.
+async function fetchSection(key){
+  const sec=SECTIONS[key];
+  const results=await Promise.allSettled(sec.feeds.map(f=>fetchFeed(f)));
+  let all=[];
+  results.forEach(r=>{if(r.status==='fulfilled')all=all.concat(r.value);});
+  const seen=new Set(),uniq=[];
+  for(const it of all){
+    const k2=(it.title||'').toLowerCase().replace(/\s+/g,' ').slice(0,60);
+    if(it.title&&!seen.has(k2)){seen.add(k2);uniq.push(it);}
+  }
+  if(!uniq.length)throw new Error(`كل خلاصات «${sec.name}» فشلت`);
+  return uniq.slice(0,24);
+}
+
+function extractImg(html){const m=/<img[^>]+src=["']([^"']+)["']/i.exec(html||'');return m?m[1]:'';}
+function cleanTitle(t){return (t||'').replace(/\s+-\s+[^-]+$/,'').trim()||((t||'').trim());} // يحذف " - المصدر" من عناوين Google News
+
+function parseXML(xml){
+  try{
+    const doc=new DOMParser().parseFromString(xml,'text/xml');
+    if(doc.querySelector('parsererror'))return [];
+    let nodes=Array.from(doc.querySelectorAll('item'));
+    if(!nodes.length)nodes=Array.from(doc.querySelectorAll('entry'));
+    return nodes.slice(0,20).map(n=>{
+      const title=cleanTitle(n.querySelector('title')?.textContent?.trim()||'');
+      const descRaw=n.querySelector('description')?.textContent||n.querySelector('summary')?.textContent||n.querySelector('content')?.textContent||'';
+      let link=n.querySelector('link')?.textContent?.trim()||'';
+      if(!link){const la=n.querySelector('link');if(la)link=la.getAttribute('href')||'';}
+      if(!link)link=n.querySelector('guid')?.textContent?.trim()||'';
+      const pubDate=n.querySelector('pubDate')?.textContent?.trim()||n.querySelector('published')?.textContent?.trim()||n.querySelector('updated')?.textContent?.trim()||'';
+      let image='';
+      const enc=n.querySelector('enclosure');
+      if(enc&&/image/i.test(enc.getAttribute('type')||''))image=enc.getAttribute('url')||'';
+      if(!image){const mc=n.getElementsByTagName('media:content');for(let k=0;k<mc.length;k++){const u=mc[k].getAttribute('url');if(u&&/\.(jpe?g|png|webp|gif)/i.test(u)){image=u;break;}}}
+      if(!image){const mt=n.getElementsByTagName('media:thumbnail');if(mt.length)image=mt[0].getAttribute('url')||'';}
+      if(!image)image=extractImg(descRaw);
+      return {title,description:stripHTML(descRaw).slice(0,500),link,pubDate,image};
+    }).filter(i=>i.title.length>3);
+  }catch(e){return [];}
+}
+function stripHTML(h){try{const d=document.createElement('div');d.innerHTML=h;return (d.textContent||'').replace(/\s+/g,' ').trim();}catch{return '';}}
+
+// ════════════════ GEMINI TRANSLATE + SUMMARIZE ════════════════
+async function translateWithGemini(items,sectionName){
+  const newsText=items.slice(0,20).map((it,i)=>`[${i}] (${it.source||''}) ${it.title}\n${it.description||''}`).join('\n\n');
+  const focus=sectionName
+    ?`أنت رئيس تحرير عربي محترف مسؤول عن قسم «${sectionName}». من قائمة الأخبار التالية اختر أبرز ٥ أخبار وثيقة الصلة بهذا القسم تحديداً، حسب الأهمية والتأثير`
+    :`أنت رئيس تحرير عربي محترف. اختر أبرز ٥ أخبار حسب الأهمية والتأثير العالمي`;
+  const prompt=`${focus}، ثم لكل خبر:
+- ترجم العنوان للعربية الفصحى بأسلوب صحفي جذّاب.
+- اكتب ملخصاً واضحاً من جملتين إلى ثلاث جمل بالعربية يشرح جوهر الخبر.
+- رتّبها من الأهم (rank 1) إلى الأقل (rank 5).
+
+أعِد JSON خالصاً فقط بدون أي نص قبله أو بعده، بهذا الشكل:
+[{"rank":1,"idx":0,"title_ar":"العنوان المترجم","summary_ar":"ملخص من جملتين أو ثلاث","importance":"عاجل","category":"سياسة"}]
+
+قيم importance: عاجل / مهم / عادي
+قيم category: سياسة / اقتصاد / تقنية / صحة / رياضة / ثقافة / عالم
+
+الأخبار:
+${newsText}`;
+  const body=JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.3,maxOutputTokens:2048,responseMimeType:'application/json'}});
+  let lastErr='';
+  for(const model of MODELS){
+    try{
+      const resp=await withTimeout(fetch(geminiURL(model),{method:'POST',headers:{'Content-Type':'application/json'},body}),28000,'Gemini');
+      if(!resp.ok){
+        const e=await resp.json().catch(()=>({}));
+        lastErr=`Gemini ${resp.status}: ${e.error?.message||'?'}`;
+        if(resp.status===404||resp.status===400||resp.status===429)continue; // try next model
+        throw new Error(lastErr);
+      }
+      const data=await resp.json();
+      const raw=data.candidates?.[0]?.content?.parts?.[0]?.text||'';
+      const parsed=extractJSON(raw);
+      if(parsed&&parsed.length)return parsed;
+      lastErr='رد Gemini بلا JSON صالح';
+    }catch(e){lastErr=e.message;if(/timeout/i.test(e.message))throw e;}
+  }
+  throw new Error(lastErr||'فشلت ترجمة Gemini');
+}
+function extractJSON(raw){
+  const clean=raw.replace(/```json/gi,'').replace(/```/g,'').trim();
+  const s=clean.indexOf('['),e=clean.lastIndexOf(']');
+  if(s===-1||e===-1)return null;
+  try{return JSON.parse(clean.slice(s,e+1));}catch{return null;}
+}
+
+// ════════════════ CACHE ════════════════
+function saveCache(k,d){try{localStorage.setItem('cache_'+k,JSON.stringify({t:Date.now(),data:d}));}catch{}}
+function loadCache(k){try{const c=JSON.parse(localStorage.getItem('cache_'+k)||'null');if(c&&c.data?.length)return c;}catch{}return null;}
+
+function merge(items,top5){
+  return top5.map(t=>({...(items[t.idx]||{}),title_ar:t.title_ar||'',summary_ar:t.summary_ar||'',importance:t.importance||'عادي',category:t.category||'عالم',rank:t.rank||1}))
+    .filter(a=>a.title_ar).sort((a,b)=>a.rank-b.rank).slice(0,5);
+}
+
+// ════════════════ SINGLE SECTION ════════════════
+async function loadSection(key,force=false){
+  currentSrc=key;setActiveTab(key);window.scrollTo({top:0,behavior:'smooth'});
+  const cached=loadCache(key);
+  // بدون "تحديث": لا اتصال ولا Gemini — نعرض المحفوظ أو شاشة جلب.
+  if(!force){
+    if(cached&&cached.data?.length){
+      renderSection(key,cached.data);
+      const mins=Math.round((Date.now()-cached.t)/60000);
+      setStatus('cache',`${cached.data.length} أخبار محفوظة قبل ${mins} دقيقة · اضغط تحديث`);
+    }else{showIdle(key);setStatus('','اضغط "تحديث" لجلب هذا القسم');}
+    return;
+  }
+  spinBtn(true);showSkel();setStatus('loading',`جمع خلاصات ${SECTIONS[key].name}...`);
+  try{
+    const items=await fetchSection(key);
+    setStatus('loading','ترجمة وتلخيص أبرز ٥ بـ Gemini...');
+    const top5=await translateWithGemini(items,SECTIONS[key].name);
+    const arts=merge(items,top5);
+    if(!arts.length)throw new Error('لا نتائج بعد الترجمة');
+    saveCache(key,arts);renderSection(key,arts);
+    setStatus('live',`${arts.length} أخبار · ${new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}`);
+  }catch(e){
+    if(cached&&cached.data?.length){renderSection(key,cached.data);setStatus('cache','محفوظة (تعذّر التحديث الآن)');}
+    else{showError(e.message);setStatus('error',e.message.slice(0,55));}
+  }finally{spinBtn(false);}
+}
+
+// ════════════════ ALL SECTIONS ════════════════
+async function loadAll(force=false){
+  currentSrc='all';setActiveTab('all');window.scrollTo({top:0,behavior:'smooth'});
+  if(!force){renderAllIdle();return;}
+  spinBtn(true);
+  const main=$('main');
+  main.innerHTML='<div id="allTop"></div>';
+  $('allTop').innerHTML='<button class="btn-all" disabled>🌐 جارٍ جلب كل الأقسام…</button>';
+  articles=[];
+  let done=0;
+  for(const k of SECKEYS){
+    const sec=SECTIONS[k];
+    const block=document.createElement('div');block.className='sec-block';
+    block.innerHTML=secHead(sec)+'<div class="skel skel-card"></div><div class="skel skel-card"></div>';
+    main.appendChild(block);
+    try{
+      let arts=loadCache(k)?.data;
+      const fresh=loadCache(k);
+      if(!(fresh&&Date.now()-fresh.t<CACHE_TTL)){ // كاش قديم/مفقود → جلب فعلي
+        const items=await fetchSection(k);
+        setStatus('loading',`${sec.name}: ترجمة Gemini...`);
+        const top5=await translateWithGemini(items,sec.name);
+        arts=merge(items,top5);
+        if(arts.length)saveCache(k,arts);
+      }
+      arts=arts||[];
+      const start=articles.length;articles.push(...arts);
+      block.innerHTML=secHead(sec)+(arts.length?arts.map((a,j)=>cardHTML(a,start+j)).join(''):`<div class="sec-err">تعذّر جلب هذا القسم</div>`);
+    }catch(e){
+      block.innerHTML=secHead(sec)+`<div class="sec-err">تعذّر: ${e.message.slice(0,45)}</div>`;
+    }
+    done++;setStatus('loading',`${done}/${SECKEYS.length} أقسام مكتملة...`);
+  }
+  $('allTop').innerHTML='<button class="btn-all" onclick="loadAll(true)">🔄 إعادة جلب كل الأقسام</button>';
+  setStatus('live',`كل الأقسام جاهزة · ${new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}`);
+  spinBtn(false);
+}
+
+function renderAllIdle(){
+  currentSrc='all';setActiveTab('all');articles=[];
+  let html='<button class="btn-all" onclick="loadAll(true)">🌐 جلب كل الأقسام دفعة واحدة</button>';
+  for(const k of SECKEYS){
+    const sec=SECTIONS[k],c=loadCache(k);
+    html+=secHead(sec);
+    if(c&&c.data?.length){const start=articles.length;articles.push(...c.data);html+=c.data.map((a,j)=>cardHTML(a,start+j)).join('');}
+    else html+='<div class="welcome-p" style="padding:4px 2px 14px;text-align:right;color:var(--fog)">— اضغط «جلب الكل» أعلاه —</div>';
+  }
+  $('main').innerHTML=html;
+  setStatus('','اضغط «جلب كل الأقسام» — Gemini يعمل عند الضغط فقط');
+}
+
+// ════════════════ RENDER ════════════════
+const CAT={'سياسة':'','اقتصاد':'econ','تقنية':'tech','صحة':'health','رياضة':'sport','ثقافة':'culture','عالم':'world','أخرى':'world'};
+const RNUMS=['','١','٢','٣','٤','٥'];
+
+function spinBtn(on){const b=$('btnRefresh'),i=$('rIcon'),t=$('rTxt');b.disabled=on;i.classList.toggle('spin',on);i.textContent=on?'↻':'↻';t.textContent=on?'جارٍ...':'تحديث';}
+function showSkel(){$('main').innerHTML=`<div class="feed-header"><span class="feed-kicker">جارٍ التحميل</span><div class="feed-rule"></div></div><div class="skel skel-hero"></div>${Array(4).fill('<div class="skel skel-card"></div>').join('')}`;}
+function showError(m){$('main').innerHTML=`<div class="err-box"><strong>⚠ تعذّر جلب الأخبار</strong><br><br>${m}<br><br>جرّب الفحص الشامل، أو تأكد من مفتاح Gemini في ⚙️ الإعدادات:<br><button onclick="runDiagnostics()">🔧 فحص شامل الآن</button></div>`;}
+function showIdle(key){
+  const sec=SECTIONS[key];
+  $('main').innerHTML=`<div class="welcome"><div class="welcome-icon">${sec.emoji}</div><div class="welcome-h">${sec.name}</div>
+    <div class="welcome-p">أفضل المصادر: <b>${sec.best}</b><br><br>اضغط الزر لجلب أبرز ٥ أخبار وترجمتها. لا جلب تلقائي — توفيراً للاستهلاك.</div>
+    <button class="set-save" style="max-width:280px;margin:22px auto 0" onclick="loadSection('${key}',true)">🔄 اجلب أخبار ${sec.name}</button></div>`;
+}
+function secHead(sec){return `<div class="sec-head"><span class="sec-emoji">${sec.emoji}</span><span class="sec-name">${sec.name}</span><span class="sec-best">${sec.best}</span></div>`;}
+function timeAgo(pub){
+  if(!pub)return'';
+  const d=new Date(pub);if(isNaN(d))return'';
+  const mins=Math.round((Date.now()-d)/60000);
+  if(mins<1)return'الآن';
+  if(mins<60)return`قبل ${mins} د`;
+  const h=Math.round(mins/60);if(h<24)return`قبل ${h} س`;
+  return d.toLocaleDateString('ar-EG',{month:'short',day:'numeric'});
+}
+function renderSection(key,arts){
+  articles=arts;const sec=SECTIONS[key];
+  const hero=arts[0],rest=arts.slice(1);
+  $('main').innerHTML=`<div class="feed-header"><span class="feed-kicker">${sec.emoji} ${sec.name}</span><div class="feed-rule"></div><span class="feed-n">أفضل: ${sec.best}</span></div>
+    ${hero?heroHTML(hero,0):''}${rest.map((a,i)=>cardHTML(a,i+1)).join('')}`;
+}
+function metaPills(a){
+  const urgent=a.importance==='عاجل';
+  return `<span class="card-rank">#${RNUMS[a.rank]||a.rank}</span>
+    <span class="badge ${CAT[a.category]??'world'}">${a.category||'عالم'}</span>
+    <span class="imp ${urgent?'urgent':''}">${a.importance}</span>`;
+}
+function heroHTML(a,i){
+  return `<div class="hero" onclick="openModal(${i})">
+    ${a.image?`<img class="hero-img" src="${a.image}" alt="" loading="lazy" onerror="this.remove()">`:''}
+    <div class="hero-body">
+      <div class="hero-meta">${metaPills(a)}<span class="card-time">${a.source||''} · ${timeAgo(a.pubDate)}</span></div>
+      <div class="hero-title">${a.title_ar}</div>
+      <div class="hero-sum">${a.summary_ar}</div>
+    </div></div>`;
+}
+function cardHTML(a,i){
+  const thumb=a.image?`<img class="card-thumb" src="${a.image}" alt="" loading="lazy" onerror="this.outerHTML='<div class=\\'card-rankbox\\'>${RNUMS[a.rank]||a.rank}</div>'">`:`<div class="card-rankbox">${RNUMS[a.rank]||a.rank}</div>`;
+  return `<div class="card" onclick="openModal(${i})">
+    ${thumb}
+    <div class="card-body">
+      <div class="card-meta">${metaPills(a)}<span class="card-time">${a.source||''} · ${timeAgo(a.pubDate)}</span></div>
+      <div class="card-title">${a.title_ar}</div>
+      <div class="card-sum">${a.summary_ar}</div>
+    </div></div>`;
+}
+
+// ════════════════ MODAL ════════════════
+function openModal(i){
+  const a=articles[i];if(!a)return;
+  $('modalBody').innerHTML=`
+    ${a.image?`<img class="m-hero" src="${a.image}" alt="" onerror="this.remove()">`:''}
+    <div class="m-pad">
+      <div class="m-meta">${metaPills(a)}</div>
+      <div class="m-title">${a.title_ar}</div>
+      <div class="m-sum">${a.summary_ar}</div>
+      <div class="m-div"></div>
+      <div class="m-orig-lbl">ORIGINAL · ${a.source||''}</div>
+      <div class="m-orig">${a.title||''}${a.description?'<br><br>'+a.description:''}</div>
+      <div class="m-actions">
+        <a class="btn-full" href="${a.link||'#'}" target="_blank" rel="noopener">قراءة المقال كاملاً ↗</a>
+        <button class="btn-share" onclick="shareArticle(${i})" title="مشاركة">↗</button>
+      </div>
+      <button class="btn-cls" onclick="closeModal()">إغلاق</button>
+    </div>`;
+  $('modal').classList.add('open');document.body.style.overflow='hidden';
+}
+function closeModal(e){if(!e||e.target===$('modal')){$('modal').classList.remove('open');document.body.style.overflow='';}}
+async function shareArticle(i){
+  const a=articles[i];if(!a)return;
+  const data={title:a.title_ar,text:a.summary_ar,url:a.link||location.href};
+  try{if(navigator.share){await navigator.share(data);}else{await navigator.clipboard.writeText(`${a.title_ar}\n${a.link||''}`);alert('تم نسخ الخبر ✅');}}catch{}
+}
+
+// ════════════════ SETTINGS ════════════════
+function openSettings(){
+  $('keyInput').value=localStorage.getItem('gkey')||'';
+  $('setStatus').textContent='';
+  $('setModal').classList.add('open');document.body.style.overflow='hidden';
+}
+function closeSettings(e){if(!e||e.target===$('setModal')){$('setModal').classList.remove('open');document.body.style.overflow='';}}
+async function saveKey(){
+  const v=$('keyInput').value.trim(),st=$('setStatus');
+  if(v)localStorage.setItem('gkey',v);else localStorage.removeItem('gkey');
+  st.style.color='var(--gold)';st.textContent='⏳ جارٍ اختبار المفتاح...';
+  const r=await testGemini();
+  if(r.ok){st.style.color='var(--green)';st.textContent=`✅ المفتاح يعمل (${r.model})`;setTimeout(closeSettings,1100);}
+  else{st.style.color='var(--red)';st.textContent='❌ '+r.error;}
+}
+
+// ════════════════ DARK MODE ════════════════
+function toggleDark(){
+  const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+  if(isDark){document.documentElement.removeAttribute('data-theme');localStorage.setItem('dm','0');$('darkIco').textContent='🌙';}
+  else{document.documentElement.setAttribute('data-theme','dark');localStorage.setItem('dm','1');$('darkIco').textContent='☀️';}
+}
+
+// ════════════════ SANDBOX DETECTION ════════════════
+function inSandbox(){
+  try{
+    if(window.self!==window.top)return true;
+    if(location.protocol==='blob:'||location.protocol==='about:')return true;
+  }catch(e){return true;}
+  return false;
+}
+function showSandboxWarning(){
+  $('main').innerHTML=`
+    <div class="err-box" style="border-color:#fcd34d;border-right-color:var(--gold)">
+      <strong style="color:var(--gold);font-size:15px">📥 افتح التطبيق في متصفحك</strong><br><br>
+      أنت تشاهده داخل <b>معاينة محمية</b> تمنع الاتصال بالإنترنت — لذلك يفشل جلب الأخبار و Gemini.<br><br>
+      <b>الكود سليم ومُختبَر.</b> لتشغيله:<br><br>
+      <b>الكمبيوتر:</b> احفظ <code>arabic-news-app.html</code> وافتحه بالنقر المزدوج (Chrome).<br>
+      <b>الهاتف:</b> اضغط زر التحميل (⤓) أعلى المعاينة ثم افتحه بـ Chrome.<br><br>
+      بمجرد فتحه خارج المعاينة ستظهر الأخبار فوراً ✅
+    </div>`;
+  setStatus('error','المعاينة تحجب الإنترنت — افتح في Chrome');
+}
+
+// ════════════════ START ════════════════
+$('darkIco').textContent=darkMode?'☀️':'🌙';
+buildTabs();
+if(inSandbox()){
+  showSandboxWarning();
+}else{
+  // لا جلب تلقائي. شاشة «الكل» الخاملة: تعرض المحفوظ + زر جلب الكل. Gemini يعمل عند الضغط فقط.
+  loadAll(false);
+}
+</script>
+</body>
+</html>
